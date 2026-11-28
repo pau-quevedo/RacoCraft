@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           RacòCraft
 @namespace      github.com/pau-quevedo/RacoCraft
-@version        3.2.2
+@version        3.2.3
 @description    Should have always happened
 @author         Liceb Niek
 @preprocessor   stylus
@@ -10,7 +10,7 @@
 @var  checkbox    minecraftFont      "Font del Minecraft"                 1
 @var  select      minecraftCursor    "Canvia l'aspecte del cursor"        ["none", "pickaxe*", "sword"]
 @var  checkbox    backgrounds        "Minecraft background"               1
-@var  checkbox    splashText         "Splash texts al logo"               1
+@var  checkbox    splashText         "Splash texts in the logo"           1
 @var  checkbox    avisosMinecraft    "Botons als avisos"                  1
 @var  checkbox    perfilMinecraft    "Perfil del minecraft"               1
 @var  checkbox    calendariBlocs     "Calendari amb blocs"                1
@@ -61,9 +61,17 @@
     tm = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAOCAYAAAAIar0YAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAAAfElEQVQYV22MuQ0CMRRE35gNdmUZBOGKAkjogBJohRpokQ7ICUgIEL4+yQY2YrJ5c2i/wWik8+x7cD0dDCCXAoDz04ifRrYhsFsHnJkhCbNKrRWXcybGSEyJmBK6HOf+9PO8dcC15i9Qet1/JhqaeEDl/VgadWkASKAVAF/fnCrw/2EqIAAAAABJRU5ErkJggg==";
     tr = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAOCAYAAAArMezNAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVpZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cnPz4slJgLAAABd0lEQVQ4T6WSvU4CQRRGz87CsLARSNACJDGxsIPYkJhgZS3vYG80voGvYGPvI0ElFZWRRo2LLrCDzFoA47I/NJ5kkptvbk4m947VrBDyD148rHgGYF023H+J+76fKrdu24c7xSXHMfV0Pjf1TC0YT3zIkFv33ZNQ6xCZzwNg2wKlVLQnQbC+f/uaAjCe+Am5yAtB0Slg2wLbFgBIKTf3qRSkpCAlh7Uq+3sl6mWXU9clui9hCUGo9daZzQOWOmSpQ/zZPPOksZFbN61G5oydfC4eJcjZIjESACv46CfEw8EAgEptj3rzmPHLiHKlBsDEe+fx6s70ukWHQKmEfDXUCEJWaXd7AEZabx4zGj4DUDtocP30wNHFOUQWyVq6ISEG+FET2t0ew8HAyFudMyPf6l1qU9fLrqlTxWTI47x636vepaZa+vvvpIm1+kSrz3gMQKtzFo8MufVX3ZAQs54zO17te6tFRYmOhCzxrldH8WYBvlrEYwB+Afm4y27IyeWhAAAAAElFTkSuQmCC";
     
+    /* Si trobeu que us falla molt, podeu provar qualsevol d'aquestes. */
+    // headSkinApi = "https://api.mcheads.org/head/" + mcUsername + "/80";
+    // headSkinApi = "https://minotar.net/helm/" + mcUsername + "/80";
+    headSkinApi = "https://render.crafty.gg/2dsvg/head/" + mcUsername + "?size=80";
+    // bodySkinApi = "https://api.mcheads.org/avatar/" + mcUsername + "/left/256";
+    bodySkinApi = "https://render.crafty.gg/3d/full/" + mcUsername + "?width=600&height=720&x=50&y=10&z=80";
+    
     
     if minecraftFont {
         @import url('https://fonts.cdnfonts.com/css/minecraft-3');
+        
         * {
             font-family: 'Minecraft', sans-serif !important;
         }
@@ -324,9 +332,7 @@
             height: 0;
             padding-bottom: 80px;
             padding-right: 80px;
-            background-image: url("https://minotar.net/helm/"+mcUsername+"/80");
-                /* feu servir aquesta altre api si no funciona:
-                   url("https://api.mcheads.org/head/" + mcUsername + "/80"); */
+            background-image: url(headSkinApi);
             background-position: center;
             background-size: cover;
         }
@@ -516,7 +522,7 @@
         }
         else {
             body::after {
-                background-image: url("https://api.mcheads.org/avatar/"+mcUsername+"/left/256");
+                background-image: url(bodySkinApi);
             }
         }
     }
